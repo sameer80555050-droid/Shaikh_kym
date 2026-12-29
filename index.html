@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaikh Mobile Shopee - KYM Check</title>
+<style>
+• { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+body { background: #f2f9f6; color: #0f172a; min-height: 100vh; padding: 14px 14px 96px; }
+.wrap { max-width: 420px; margin: 0 auto; }
+
+/* Top Shop Header */
+.top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+.eyebrow { font-size: 10.5px; font-weight: 800; color: #059669; letter-spacing: 0.7px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; }
+.dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block; }
+.shop-title { font-size: 19px; font-weight: 900; color: #0f172a; letter-spacing: 0.2px; margin-top: 4px; line-height: 1.15; }
+.shop-sub { font-size: 11px; color: #64748b; font-weight: 600; margin-top: 3px; }
+.right-pills { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.protected-pill { background: #e6f7f0; color: #047857; border: 1px solid #a7f3d0; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+.call-pill { background: #e8f1fb; color: #0369a1; border: 1px solid #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+/* Main Dark Navy Card */
+.dark-card { background: linear-gradient(145deg, #0d1b2a, #172a45); border-radius: 22px; padding: 16px; color: #fff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2); margin-bottom: 12px; }
+.dc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.dc-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.dc-badge { background: rgba(250, 204, 21, 0.16); color: #facc15; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.5px; }
+
+.imei-input { width: 100%; padding: 14px 12px; font-size: 20px; letter-spacing: 2px; text-align: center; border-radius: 14px; border: 1.5px solid rgba(148, 163, 184, 0.45); background: rgba(15, 23, 42, 0.65); color: #fff; outline: none; font-weight: 700; }
+.imei-input::placeholder { color: #64748b; font-size: 15px; letter-spacing: 1px; }
+.imei-input:focus { border-color: #facc15; }
+
+.mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.mini-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 10px 12px; }
+.mini-lbl { font-size: 10px; color: #94a3b8; margin-bottom: 3px; }
+.mini-val { font-size: 13px; font-weight: 700; color: #f8fafc; }
+.mini-val.gold { color: #facc15; }
+.mini-val.green { color: #4ade80; }
+
+/* Tabs Strip */
+.tabs { display: flex; justify-content: center; gap: 8px; margin: 12px 0 16px; }
+.tab { font-size: 11px; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; color: #64748b; font-weight: 700; }
+.tab.active { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+
+/* Section Title */
+.sec-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+
+/* 2x2 Action Tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.tile { border-radius: 18px; padding: 14px; text-decoration: none; color: #0f172a; display: flex; flex-direction: column; justify-content: space-between; min-height: 118px; border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 4px 12px rgba(15,23,42,0.05); cursor: pointer; text-align: left; }
+.tile.mint { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+.tile.amber { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.tile.blue { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.tile.purple { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); }
+.tile.off { opacity: 0.55; pointer-events: none; }
+.t-head { font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px; }
+.t-val { font-size: 18px; font-weight: 800; color: #0f172a; margin: 10px 0 2px; }
+.t-sub { font-size: 11px; color: #475569; }
+.bar { height: 4px; border-radius: 4px; margin-top: 8px; }
+.mint .bar { background: #10b981; }
+.amber .bar { background: #f59e0b; }
+.blue .bar { background: #0284c7; }
+.purple .bar { background: #9333ea; }
+
+.toast { display: none; background: #065f46; color: #fff; padding: 10px 12px; border-radius: 12px; font-size: 12px; text-align: center; margin-bottom: 12px; font-weight: 600; }
+
+/* Floating Bottom Nav */
+.bottom-nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 400px; background: #0f1d33; border-radius: 22px; padding: 8px 10px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 12px 28px rgba(15,23,42,0.35); }
+.nav-item { text-align: center; color: #94a3b8; text-decoration: none; font-size: 10px; font-weight: 600; padding: 7px 14px; border-radius: 14px; }
+.nav-item.active { background: #1ea7fd; color: #fff; }
+.nav-ic { font-size: 16px; display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<!-- Top Shop Header -->
+<div class="top-row">
+<div>
+<div class="eyebrow"><span class="dot"></span> SHIELD PROTECTED</div>
+<div class="shop-title">SHAIKH MOBILE SHOPEE</div>
+<div class="shop-sub">At. Post Shekta, Ch. Sambhajinagar</div>
+</div>
+<div class="right-pills">
+<div class="protected-pill">✔ Protected</div>
+<a href="tel:8055505080" class="call-pill">📞 +91 80555 05080</a>
+</div>
+</div>
+
+<!-- Dark Navy Card -->
+<div class="dark-card">
+<div class="dc-head">
+<div class="dc-title">📱 KYM IMEI Verification</div>
+<div class="dc-badge">14422 SMS</div>
+</div>
+
+<input type="tel" id="imei" class="imei-input" maxlength="15" placeholder="Enter 15-Digit IMEI" inputmode="numeric" oninput="run()">
+
+<div class="mini-grid">
+<div class="mini-box">
+<div class="mini-lbl">Digit Count</div>
+<div id="cnt" class="mini-val gold">0 / 15 Digits</div>
+</div>
+<div class="mini-box">
+<div class="mini-lbl">Status</div>
+<div id="st" class="mini-val">Waiting...</div>
+</div>
+<div class="mini-box">
+<div class="mini-lbl">Format Check</div>
+<div id="fmt" class="mini-val">Luhn Auto Check</div>
+</div>
+<div class="mini-box">
+<div class="mini-lbl">Dial Shortcut</div>
+<div class="mini-val">*#06#</div>
+</div>
+</div>
+</div>
+
+<div class="tabs">
+<div class="tab">• Protected Status</div>
+<div class="tab active">— KYM IMEI Tool</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div class="sec-title">Quick Actions</div>
+
+<!-- 2x2 Gradient Tiles -->
+<div class="tiles">
+<a id="smsBtn" href="#" class="tile mint off">
+<div class="t-head">💬 Send SMS</div>
+<div>
+<div class="t-val">14422</div>
+<div class="t-sub">Direct KYM SMS</div>
+<div class="bar"></div>
+</div>
+</a>
+
+<button id="copyBtn" class="tile amber off" onclick="cpy()">
+<div class="t-head">📋 Copy Text</div>
+<div>
+<div class="t-val">KYM IMEI</div>
+<div class="t-sub">1-Tap Clipboard</div>
+<div class="bar"></div>
+</div>
+</button>
+
+<a href="https://ceir.sancharsaathi.gov.in/Device/CeirIMEIVerification.jsp" target="_blank" class="tile blue">
+<div class="t-head">🌐 Web Portal</div>
+<div>
+<div class="t-val">CEIR</div>
+<div class="t-sub">Sanchar Saathi</div>
+<div class="bar"></div>
+</div>
+</a>
+
+<button class="tile purple" onclick="clr()">
+<div class="t-head">🔄 Reset</div>
+<div>
+<div class="t-val">Clear</div>
+<div class="t-sub">New Phone Check</div>
+<div class="bar"></div>
+</div>
+</button>
+</div>
+</div>
+
+<!-- Floating Bottom Nav -->
+<div class="bottom-nav">
+<a href="#" class="nav-item active"><span class="nav-ic">⊞</span>Overview</a>
+<a href="https://ceir.sancharsaathi.gov.in/Device/CeirIMEIVerification.jsp" target="_blank" class="nav-item"><span class="nav-ic">🌐</span>Portal</a>
+<a href="tel:8055505080" class="nav-item"><span class="nav-ic">📞</span>Call</a>
+<a href="#" class="nav-item" onclick="clr();return false;"><span class="nav-ic">↺</span>Reset</a>
+</div>
+
+<script>
+function luhn(num) {
+var sum = 0;
+for (var i = 0; i < 15; i++) {
+var d = parseInt(num[i], 10);
+if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; }
+sum += d;
+}
+return sum % 10 === 0;
+}
+
+function run() {
+var el = document.getElementById('imei');
+var v = el.value.replace(/\D/g, '').slice(0, 15);
+el.value = v;
+document.getElementById('cnt').innerText = v.length + ' / 15 Digits';
+
+var st = document.getElementById('st');
+var fmt = document.getElementById('fmt');
+var smsBtn = document.getElementById('smsBtn');
+var copyBtn = document.getElementById('copyBtn');
+
+if (v.length === 15) {
+st.innerText = 'Ready to Send';
+st.className = 'mini-val green';
+fmt.innerText = luhn(v) ? 'Valid Format' : 'Check Digits';
+fmt.className = luhn(v) ? 'mini-val green' : 'mini-val gold';
+smsBtn.href = 'smsto:14422?body=' + encodeURIComponent('KYM ' + v);
+smsBtn.classList.remove('off');
+copyBtn.classList.remove('off');
+} else {
+st.innerText = 'Waiting...';
+st.className = 'mini-val';
+fmt.innerText = 'Luhn Auto Check';
+fmt.className = 'mini-val';
+smsBtn.href = '#';
+smsBtn.classList.add('off');
+copyBtn.classList.add('off');
+}
+}
+
+function cpy() {
+var t = 'KYM ' + document.getElementById('imei').value;
+var toast = document.getElementById('toast');
+navigator.clipboard.writeText(t).then(function() {
+toast.style.display = 'block';
+toast.innerText = 'Copied: ' + t + ' — Ab 14422 par paste karein.';
+setTimeout(function() { toast.style.display = 'none'; }, 3500);
+}).catch(function() {
+toast.style.display = 'block';
+toast.innerText = 'Copy karein: ' + t;
+});
+}
+
+function clr() {
+document.getElementById('imei').value = '';
+document.getElementById('toast').style.display = 'none';
+run();
+}
+</script>
+</body>
+</html>
