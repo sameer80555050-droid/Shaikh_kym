@@ -1,247 +1,768 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0D1B2A">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shaikh Mobile Shopee — Diagnostics & KYM</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.png" type="image/png" />
+  <meta name="theme-color" content="#0B192C" />
+  <style>
+    :root {
+      --bg: #F3F7FC;
+      --card: #FFFFFF;
+      --navy: #0B192C;
+      --blue: #007BFF;
+      --blue-soft: #E6F2FF;
+      --green: #10B981;
+      --green-soft: #E6F9F2;
+      --red: #EF4444;
+      --red-soft: #FEECEC;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
 
-  <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shaikh Mobile Shopee - KYM Check</title>
-<style>
-• { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
-body { background: #f2f9f6; color: #0f172a; min-height: 100vh; padding: 14px 14px 96px; }
-.wrap { max-width: 420px; margin: 0 auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 105px;
+      min-height: 100vh;
+    }
 
-/* Top Shop Header */
-.top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
-.eyebrow { font-size: 10.5px; font-weight: 800; color: #059669; letter-spacing: 0.7px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; }
-.dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block; }
-.shop-title { font-size: 19px; font-weight: 900; color: #0f172a; letter-spacing: 0.2px; margin-top: 4px; line-height: 1.15; }
-.shop-sub { font-size: 11px; color: #64748b; font-weight: 600; margin-top: 3px; }
-.right-pills { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-.protected-pill { background: #e6f7f0; color: #047857; border: 1px solid #a7f3d0; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
-.call-pill { background: #e8f1fb; color: #0369a1; border: 1px solid #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .container { max-width: 520px; margin: 0 auto; padding: 18px 16px; }
 
-/* Main Dark Navy Card */
-.dark-card { background: linear-gradient(145deg, #0d1b2a, #172a45); border-radius: 22px; padding: 16px; color: #fff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2); margin-bottom: 12px; }
-.dc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.dc-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.dc-badge { background: rgba(250, 204, 21, 0.16); color: #facc15; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.5px; }
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .header h1 { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.3px; }
+    .header p { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .score-pill {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      min-width: 54px;
+      text-align: center;
+    }
 
-.imei-input { width: 100%; padding: 14px 12px; font-size: 20px; letter-spacing: 2px; text-align: center; border-radius: 14px; border: 1.5px solid rgba(148, 163, 184, 0.45); background: rgba(15, 23, 42, 0.65); color: #fff; outline: none; font-weight: 700; }
-.imei-input::placeholder { color: #64748b; font-size: 15px; letter-spacing: 1px; }
-.imei-input:focus { border-color: #facc15; }
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #DCE6F2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #007BFF, #00B4D8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
 
-.mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.mini-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 10px 12px; }
-.mini-lbl { font-size: 10px; color: #94a3b8; margin-bottom: 3px; }
-.mini-val { font-size: 13px; font-weight: 700; color: #f8fafc; }
-.mini-val.gold { color: #facc15; }
-.mini-val.green { color: #4ade80; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
 
-/* Tabs Strip */
-.tabs { display: flex; justify-content: center; gap: 8px; margin: 12px 0 16px; }
-.tab { font-size: 11px; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; color: #64748b; font-weight: 700; }
-.tab.active { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 3px 12px rgba(11, 25, 44, 0.04);
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .card.pass {
+      background: #F6FFFA;
+      border-color: #A7F3D0;
+    }
+    .card.fail {
+      background: #FFF7F7;
+      border-color: #FECACA;
+    }
 
-/* Section Title */
-.sec-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+    .card.pass .icon-box { background: var(--green-soft); color: var(--green); }
+    .card.fail .icon-box { background: var(--red-soft); color: var(--red); }
 
-/* 2x2 Action Tiles */
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-.tile { border-radius: 18px; padding: 14px; text-decoration: none; color: #0f172a; display: flex; flex-direction: column; justify-content: space-between; min-height: 118px; border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 4px 12px rgba(15,23,42,0.05); cursor: pointer; text-align: left; }
-.tile.mint { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
-.tile.amber { background: linear-gradient(135deg, #fef3c7, #fde68a); }
-.tile.blue { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
-.tile.purple { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); }
-.tile.off { opacity: 0.55; pointer-events: none; }
-.t-head { font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px; }
-.t-val { font-size: 18px; font-weight: 800; color: #0f172a; margin: 10px 0 2px; }
-.t-sub { font-size: 11px; color: #475569; }
-.bar { height: 4px; border-radius: 4px; margin-top: 8px; }
-.mint .bar { background: #10b981; }
-.amber .bar { background: #f59e0b; }
-.blue .bar { background: #0284c7; }
-.purple .bar { background: #9333ea; }
+    .card-info { flex: 1; min-width: 0; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
 
-.toast { display: none; background: #065f46; color: #fff; padding: 10px 12px; border-radius: 12px; font-size: 12px; text-align: center; margin-bottom: 12px; font-weight: 600; }
+    .btn-test {
+      background: #F1F5F9;
+      color: var(--navy);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-test:active { transform: scale(0.96); }
+    .card.pass .btn-test { background: var(--green-soft); color: #059669; }
+    .card.fail .btn-test { background: var(--red-soft); color: #DC2626; }
 
-/* Floating Bottom Nav */
-.bottom-nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 400px; background: #0f1d33; border-radius: 22px; padding: 8px 10px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 12px 28px rgba(15,23,42,0.35); }
-.nav-item { text-align: center; color: #94a3b8; text-decoration: none; font-size: 10px; font-weight: 600; padding: 7px 14px; border-radius: 14px; }
-.nav-item.active { background: #1ea7fd; color: #fff; }
-.nav-ic { font-size: 16px; display: block; margin-bottom: 2px; }
-</style>
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Panel cards for KYM / Shop / Overview */
+    .panel {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(11, 25, 44, 0.05);
+    }
+    .panel h2 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+    .panel p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .input-group { margin-top: 14px; }
+    .input-group label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .input-group input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      outline: none;
+    }
+    .input-group input:focus { border-color: var(--blue); }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Overview stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.04);
+    }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* Bottom Floating Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 496px;
+      background: var(--navy);
+      border-radius: 22px;
+      padding: 7px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(11, 25, 44, 0.35);
+      z-index: 90;
+    }
+    .nav-item {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-item.active {
+      background: #0EA5E9;
+      color: #FFFFFF;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 3px;
+      right: 10px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 99px;
+    }
+    .nav-icon { font-size: 17px; line-height: 1; }
+
+    /* Fullscreen overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      background: #000;
+    }
+    .overlay.active { display: flex; }
+
+    /* Touch Grid */
+    #touchGrid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      gap: 2px;
+      background: #1E293B;
+      touch-action: none;
+    }
+    .grid-cell { background: #0F172A; transition: background 0.1s; }
+    .grid-cell.hit { background: #10B981; }
+
+    .overlay-bar {
+      background: rgba(11, 25, 44, 0.92);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .overlay-bar button {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* RGB Overlay */
+    #rgbScreen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+
+    /* Modal for confirm Pass/Fail */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-bg.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+    .modal h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 18px; line-height: 1.4; }
+    .modal-btns { display: flex; gap: 10px; }
+    .modal-btns button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<div class="wrap">
-<!-- Top Shop Header -->
-<div class="top-row">
-<div>
-<div class="eyebrow"><span class="dot"></span> SHIELD PROTECTED</div>
-<div class="shop-title">SHAIKH MOBILE SHOPEE</div>
-<div class="shop-sub">At. Post Shekta, Ch. Sambhajinagar</div>
-</div>
-<div class="right-pills">
-<div class="protected-pill">✔ Protected</div>
-<a href="tel:8055505080" class="call-pill">📞 +91 80555 05080</a>
-</div>
-</div>
+  <div class="container">
 
-<!-- Dark Navy Card -->
-<div class="dark-card">
-<div class="dc-head">
-<div class="dc-title">📱 KYM IMEI Verification</div>
-<div class="dc-badge">14422 SMS</div>
-</div>
+    <!-- VIEW 1: TESTS (Default) -->
+    <div id="view-tests" class="view active">
+      <div class="header">
+        <div>
+          <h1>Hardware Diagnostics</h1>
+          <p id="scoreSubtitle">Live Score: 0/100 • Har module par tap karein</p>
+        </div>
+        <div class="score-pill" id="scorePill">0%</div>
+      </div>
 
-<input type="tel" id="imei" class="imei-input" maxlength="15" placeholder="Enter 15-Digit IMEI" inputmode="numeric" oninput="run()">
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
 
-<div class="mini-grid">
-<div class="mini-box">
-<div class="mini-lbl">Digit Count</div>
-<div id="cnt" class="mini-val gold">0 / 15 Digits</div>
-</div>
-<div class="mini-box">
-<div class="mini-lbl">Status</div>
-<div id="st" class="mini-val">Waiting...</div>
-</div>
-<div class="mini-box">
-<div class="mini-lbl">Format Check</div>
-<div id="fmt" class="mini-val">Luhn Auto Check</div>
-</div>
-<div class="mini-box">
-<div class="mini-lbl">Dial Shortcut</div>
-<div class="mini-val">*#06#</div>
-</div>
-</div>
-</div>
+      <div class="section-label">Instant Hardware Tests (Zero Permission)</div>
 
-<div class="tabs">
-<div class="tab">• Protected Status</div>
-<div class="tab active">— KYM IMEI Tool</div>
-</div>
+      <div class="card" id="card-touch">
+        <div class="icon-box">👆</div>
+        <div class="card-info">
+          <div class="card-title">Touchscreen Grid Test</div>
+          <div class="card-sub">Dead zone &amp; multi-point swipe</div>
+        </div>
+        <button class="btn-test" onclick="startTouchTest()">Test</button>
+      </div>
 
-<div id="toast" class="toast"></div>
+      <div class="card" id="card-rgb">
+        <div class="icon-box">🎨</div>
+        <div class="card-info">
+          <div class="card-title">Display RGB Check</div>
+          <div class="card-sub">Dead pixel &amp; green line test</div>
+        </div>
+        <button class="btn-test" onclick="startRgbTest()">Test</button>
+      </div>
 
-<div class="sec-title">Quick Actions</div>
+      <div class="card" id="card-speaker">
+        <div class="icon-box">🔊</div>
+        <div class="card-info">
+          <div class="card-title">Loudspeaker Audio</div>
+          <div class="card-sub">Bottom speaker dual-tone chime</div>
+        </div>
+        <button class="btn-test" onclick="runSpeakerTest()">Test</button>
+      </div>
 
-<!-- 2x2 Gradient Tiles -->
-<div class="tiles">
-<a id="smsBtn" href="#" class="tile mint off">
-<div class="t-head">💬 Send SMS</div>
-<div>
-<div class="t-val">14422</div>
-<div class="t-sub">Direct KYM SMS</div>
-<div class="bar"></div>
-</div>
-</a>
+      <div class="card" id="card-earpiece">
+        <div class="icon-box">👂</div>
+        <div class="card-info">
+          <div class="card-title">Earpiece / Receiver</div>
+          <div class="card-sub">Top call speaker sound check</div>
+        </div>
+        <button class="btn-test" onclick="runEarpieceTest()">Test</button>
+      </div>
 
-<button id="copyBtn" class="tile amber off" onclick="cpy()">
-<div class="t-head">📋 Copy Text</div>
-<div>
-<div class="t-val">KYM IMEI</div>
-<div class="t-sub">1-Tap Clipboard</div>
-<div class="bar"></div>
-</div>
-</button>
+      <div class="card" id="card-vibrate">
+        <div class="icon-box">📳</div>
+        <div class="card-info">
+          <div class="card-title">Vibration Motor</div>
+          <div class="card-sub">Double-pulse haptic feedback test</div>
+        </div>
+        <button class="btn-test" onclick="runVibrateTest()">Test</button>
+      </div>
 
-<a href="https://ceir.sancharsaathi.gov.in/Device/CeirIMEIVerification.jsp" target="_blank" class="tile blue">
-<div class="t-head">🌐 Web Portal</div>
-<div>
-<div class="t-val">CEIR</div>
-<div class="t-sub">Sanchar Saathi</div>
-<div class="bar"></div>
-</div>
-</a>
+      <div class="card" id="card-charging">
+        <div class="icon-box" id="icon-charging">⚡</div>
+        <div class="card-info">
+          <div class="card-title">Charging Port Live</div>
+          <div class="card-sub" id="sub-charging">Cable &amp; battery detection</div>
+        </div>
+        <button class="btn-test" id="btn-charging" onclick="checkCharging()">Test</button>
+      </div>
+    </div>
 
-<button class="tile purple" onclick="clr()">
-<div class="t-head">🔄 Reset</div>
-<div>
-<div class="t-val">Clear</div>
-<div class="t-sub">New Phone Check</div>
-<div class="bar"></div>
-</div>
-</button>
-</div>
-</div>
+    <!-- VIEW 2: OVERVIEW -->
+    <div id="view-overview" class="view">
+      <div class="header">
+        <div>
+          <h1>Shaikh Mobile Shopee</h1>
+          <p>Shekta, Chhatrapati Sambhajinagar</p>
+        </div>
+      </div>
 
-<!-- Floating Bottom Nav -->
-<div class="bottom-nav">
-<a href="#" class="nav-item active"><span class="nav-ic">⊞</span>Overview</a>
-<a href="https://ceir.sancharsaathi.gov.in/Device/CeirIMEIVerification.jsp" target="_blank" class="nav-item"><span class="nav-ic">🌐</span>Portal</a>
-<a href="tel:8055505080" class="nav-item"><span class="nav-ic">📞</span>Call</a>
-<a href="#" class="nav-item" onclick="clr();return false;"><span class="nav-ic">↺</span>Reset</a>
-</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="ovScore">0%</div>
+          <div class="stat-lbl">Diagnostic Score</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="ovPassed">0/6</div>
+          <div class="stat-lbl">Tests Passed</div>
+        </div>
+      </div>
 
-<script>
-function luhn(num) {
-var sum = 0;
-for (var i = 0; i < 15; i++) {
-var d = parseInt(num[i], 10);
-if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; }
-sum += d;
-}
-return sum % 10 === 0;
-}
+      <div class="panel" style="margin-top: 14px;">
+        <h2>Quick Actions</h2>
+        <p>Second-hand phone lene se pehle ya repair ke baad hardware aur IMEI turant check karein.</p>
+        <button class="btn-primary" onclick="switchTab('tests')">Run Hardware Tests</button>
+        <button class="btn-secondary" onclick="switchTab('antitheft')">Open 14422 KYM IMEI Check</button>
+        <button class="btn-secondary" onclick="resetTests()">Reset All Test Results</button>
+      </div>
+    </div>
 
-function run() {
-var el = document.getElementById('imei');
-var v = el.value.replace(/\D/g, '').slice(0, 15);
-el.value = v;
-document.getElementById('cnt').innerText = v.length + ' / 15 Digits';
+    <!-- VIEW 3: ANTI-THEFT (14422 KYM) -->
+    <div id="view-antitheft" class="view">
+      <div class="header">
+        <div>
+          <h1>14422 KYM Check</h1>
+          <p>Sanchar Saathi IMEI SMS Verification</p>
+        </div>
+      </div>
 
-var st = document.getElementById('st');
-var fmt = document.getElementById('fmt');
-var smsBtn = document.getElementById('smsBtn');
-var copyBtn = document.getElementById('copyBtn');
+      <div class="panel">
+        <h2>IMEI Verification Shortcut</h2>
+        <p>Phone ke dialer mein <strong>*#06#</strong> dial karke 15-digit IMEI number yahan daalein.</p>
 
-if (v.length === 15) {
-st.innerText = 'Ready to Send';
-st.className = 'mini-val green';
-fmt.innerText = luhn(v) ? 'Valid Format' : 'Check Digits';
-fmt.className = luhn(v) ? 'mini-val green' : 'mini-val gold';
-smsBtn.href = 'smsto:14422?body=' + encodeURIComponent('KYM ' + v);
-smsBtn.classList.remove('off');
-copyBtn.classList.remove('off');
-} else {
-st.innerText = 'Waiting...';
-st.className = 'mini-val';
-fmt.innerText = 'Luhn Auto Check';
-fmt.className = 'mini-val';
-smsBtn.href = '#';
-smsBtn.classList.add('off');
-copyBtn.classList.add('off');
-}
-}
+        <div class="input-group">
+          <label for="imeiInput">15-Digit IMEI Number</label>
+          <input type="tel" id="imeiInput" maxlength="15" placeholder="e.g. 358240051111110" />
+        </div>
 
-function cpy() {
-var t = 'KYM ' + document.getElementById('imei').value;
-var toast = document.getElementById('toast');
-navigator.clipboard.writeText(t).then(function() {
-toast.style.display = 'block';
-toast.innerText = 'Copied: ' + t + ' — Ab 14422 par paste karein.';
-setTimeout(function() { toast.style.display = 'none'; }, 3500);
-}).catch(function() {
-toast.style.display = 'block';
-toast.innerText = 'Copy karein: ' + t;
-});
-}
+        <button class="btn-primary" onclick="sendKymSms()">Send SMS to 14422</button>
+        <button class="btn-secondary" onclick="window.location.href='tel:*%2306%23'">Dial *#06#</button>
+      </div>
+    </div>
 
-function clr() {
-document.getElementById('imei').value = '';
-document.getElementById('toast').style.display = 'none';
-run();
-}
-</script>
+    <!-- VIEW 4: SHOP -->
+    <div id="view-shop" class="view">
+      <div class="header">
+        <div>
+          <h1>Shaikh Mobile Shopee</h1>
+          <p>&amp; Multi Services • Shekta</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Shop Details</h2>
+        <p>
+          <strong>Business:</strong> Shaikh Mobile Shopee &amp; Multi Services<br>
+          <strong>Location:</strong> Shekta, Ch. Sambhajinagar, Maharashtra<br>
+          <strong>Phone:</strong> 8055505080
+        </p>
+        <button class="btn-primary" onclick="window.location.href='tel:8055505080'">Call Shop</button>
+        <button class="btn-secondary" onclick="window.open('https://wa.me/918055505080','_blank')">WhatsApp Inquiry</button>
+      </div>
+    </div>
+
+    <!-- VIEW 5: MORE -->
+    <div id="view-more" class="view">
+      <div class="header">
+        <div>
+          <h1>More Info</h1>
+          <p>PWA Notes &amp; Limitations</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Browser Limitations</h2>
+        <p>
+          Web browser security ki wajah se:<br>
+          • <strong>Earpiece routing</strong> aur <strong>Proximity sensor</strong> directly web app se access nahi hote.<br>
+          • <strong>Vibration</strong> aur <strong>Battery API</strong> Android Chrome mein sabse best kaam karte hain.
+        </p>
+        <button class="btn-secondary" onclick="resetTests()">Reset Saved Scores</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM FLOATING NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item" id="nav-overview" onclick="switchTab('overview')">
+      <span class="nav-icon">⊞</span>
+      <span>Overview</span>
+    </button>
+    <button class="nav-item active" id="nav-tests" onclick="switchTab('tests')">
+      <span class="nav-badge" id="navBadge">0%</span>
+      <span class="nav-icon">🔬</span>
+      <span>Tests</span>
+    </button>
+    <button class="nav-item" id="nav-antitheft" onclick="switchTab('antitheft')">
+      <span class="nav-icon">🛡️</span>
+      <span>Anti-Theft</span>
+    </button>
+    <button class="nav-item" id="nav-shop" onclick="switchTab('shop')">
+      <span class="nav-icon">🏪</span>
+      <span>Shop</span>
+    </button>
+    <button class="nav-item" id="nav-more" onclick="switchTab('more')">
+      <span class="nav-icon">•••</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- TOUCHSCREEN OVERLAY -->
+  <div class="overlay" id="touchOverlay">
+    <div id="touchGrid"></div>
+    <div class="overlay-bar">
+      <span id="touchCount" style="font-size:13px;font-weight:700;">0/60 Touched</span>
+      <div style="display:flex;gap:8px;">
+        <button style="background:#EF4444;color:#fff;" onclick="finishOverlay('touchOverlay','touch','fail')">Fail</button>
+        <button style="background:#10B981;color:#fff;" onclick="finishOverlay('touchOverlay','touch','pass')">Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RGB OVERLAY -->
+  <div class="overlay" id="rgbOverlay">
+    <div id="rgbScreen" onclick="nextRgbColor()">Tap screen to change colour (1/5)</div>
+    <div class="overlay-bar">
+      <span style="font-size:13px;font-weight:700;">Dead pixel check</span>
+      <div style="display:flex;gap:8px;">
+        <button style="background:#EF4444;color:#fff;" onclick="finishOverlay('rgbOverlay','rgb','fail')">Fail</button>
+        <button style="background:#10B981;color:#fff;" onclick="finishOverlay('rgbOverlay','rgb','pass')">Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-bg" id="confirmModal">
+    <div class="modal">
+      <h3 id="modalTitle">Test Complete</h3>
+      <p id="modalMsg">Kya yeh feature sahi kaam kar raha hai?</p>
+      <div class="modal-btns">
+        <button style="background:#FEECEC;color:#DC2626;" onclick="modalAnswer('fail')">Fail</button>
+        <button style="background:#10B981;color:#fff;" onclick="modalAnswer('pass')">Pass</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
+    const tests = ['touch', 'rgb', 'speaker', 'earpiece', 'vibrate', 'charging'];
+    let results = JSON.parse(localStorage.getItem('sms_diag_results') || '{}');
+    let currentModalKey = null;
+
+    function updateUI() {
+      let passed = 0;
+      tests.forEach(key => {
+        const card = document.getElementById('card-' + key);
+        const btn = card.querySelector('.btn-test');
+        card.classList.remove('pass', 'fail');
+        if (results[key] === 'pass') {
+          passed++;
+          card.classList.add('pass');
+          btn.textContent = 'PASS';
+        } else if (results[key] === 'fail') {
+          card.classList.add('fail');
+          btn.textContent = 'FAIL';
+        } else {
+          btn.textContent = 'Test';
+        }
+      });
+
+      const pct = Math.round((passed / tests.length) * 100);
+      document.getElementById('scorePill').textContent = pct + '%';
+      document.getElementById('navBadge').textContent = pct + '%';
+      document.getElementById('scoreSubtitle').textContent = `Live Score: ${pct}/100 • Har module par tap karein`;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('ovScore').textContent = pct + '%';
+      document.getElementById('ovPassed').textContent = `${passed}/${tests.length}`;
+
+      localStorage.setItem('sms_diag_results', JSON.stringify(results));
+    }
+
+    function setResult(key, status) {
+      results[key] = status;
+      updateUI();
+    }
+
+    function resetTests() {
+      results = {};
+      updateUI();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+    }
+
+    // 1. Touch Grid Test
+    function startTouchTest() {
+      const grid = document.getElementById('touchGrid');
+      grid.innerHTML = '';
+      const total = 60;
+      let hitCount = 0;
+      const cells = [];
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement('div');
+        d.className = 'grid-cell';
+        grid.appendChild(d);
+        cells.push(d);
+      }
+      document.getElementById('touchCount').textContent = `0/${total} Touched`;
+      document.getElementById('touchOverlay').classList.add('active');
+
+      function mark(x, y) {
+        const el = document.elementFromPoint(x, y);
+        if (el && el.classList.contains('grid-cell') && !el.classList.contains('hit')) {
+          el.classList.add('hit');
+          hitCount++;
+          document.getElementById('touchCount').textContent = `${hitCount}/${total} Touched`;
+        }
+      }
+
+      grid.ontouchstart = e => { for (const t of e.touches) mark(t.clientX, t.clientY); };
+      grid.ontouchmove = e => { e.preventDefault(); for (const t of e.touches) mark(t.clientX, t.clientY); };
+      grid.onmousemove = e => { if (e.buttons === 1) mark(e.clientX, e.clientY); };
+    }
+
+    // 2. Display RGB Check
+    const rgbColors = ['#FF0000', '#00FF00', '#0000FF', '#FFFFFF', '#000000'];
+    let rgbIdx = 0;
+    function startRgbTest() {
+      rgbIdx = 0;
+      const screen = document.getElementById('rgbScreen');
+      screen.style.background = rgbColors[0];
+      screen.textContent = 'Tap screen to change colour (1/5)';
+      document.getElementById('rgbOverlay').classList.add('active');
+    }
+    function nextRgbColor() {
+      rgbIdx = (rgbIdx + 1) % rgbColors.length;
+      const screen = document.getElementById('rgbScreen');
+      screen.style.background = rgbColors[rgbIdx];
+      screen.textContent = `Tap screen (${rgbIdx + 1}/5)`;
+    }
+
+    function finishOverlay(overlayId, key, status) {
+      document.getElementById(overlayId).classList.remove('active');
+      setResult(key, status);
+    }
+
+    // 3. Audio Dual-tone Chime
+    function playTone(freq1, freq2) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq1, ctx.currentTime);
+      osc.frequency.setValueAtTime(freq2, ctx.currentTime + 0.35);
+      gain.gain.setValueAtTime(0.25, ctx.currentTime);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.7);
+    }
+
+    function runSpeakerTest() {
+      playTone(660, 880);
+      openModal('speaker', 'Loudspeaker Audio', 'Kya neeche wale speaker se saaf dual-tone sound aaya?');
+    }
+
+    function runEarpieceTest() {
+      playTone(440, 520);
+      openModal('earpiece', 'Earpiece / Receiver', 'Browser security ki wajah se aawaz main speaker par baj sakti hai. Test call se earpiece check karke Pass/Fail select karein.');
+    }
+
+    // 4. Vibration
+    function runVibrateTest() {
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+        openModal('vibrate', 'Vibration Motor', 'Kya phone double-pulse vibrate hua?');
+      } else {
+        openModal('vibrate', 'Vibration Not Supported', 'Is browser mein vibration API support nahi hai.');
+      }
+    }
+
+    // 5. Charging Port Live
+    function checkCharging() {
+      if (navigator.getBattery) {
+        navigator.getBattery().then(b => {
+          const pct = Math.round(b.level * 100);
+          document.getElementById('sub-charging').textContent = b.charging
+            ? `Charging ON • Battery ${pct}%`
+            : `Not Charging • Battery ${pct}%`;
+          setResult('charging', b.charging ? 'pass' : 'fail');
+        });
+      } else {
+        openModal('charging', 'Charging Status', 'Is browser mein Battery API available nahi hai. Cable laga kar manually check karein.');
+      }
+    }
+
+    function openModal(key, title, msg) {
+      currentModalKey = key;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMsg').textContent = msg;
+      document.getElementById('confirmModal').classList.add('active');
+    }
+
+    function modalAnswer(status) {
+      document.getElementById('confirmModal').classList.remove('active');
+      if (currentModalKey) setResult(currentModalKey, status);
+    }
+
+    // 14422 KYM SMS
+    function sendKymSms() {
+      const imei = document.getElementById('imeiInput').value.replace(/\D/g, '');
+      if (imei.length !== 15) {
+        alert('Kripya sahi 15-digit IMEI number daalein.');
+        return;
+      }
+      window.location.href = `sms:14422?body=${encodeURIComponent('KYM ' + imei)}`;
+    }
+
+    // Init
+    updateUI();
+    if (navigator.getBattery) {
+      navigator.getBattery().then(b => {
+        const pct = Math.round(b.level * 100);
+        document.getElementById('sub-charging').textContent = b.charging
+          ? `Charging ON • Battery ${pct}%`
+          : `Battery ${pct}% • Tap Test to check`;
+        if (b.charging) setResult('charging', 'pass');
+      });
     }
   </script>
-</body>
-</html>
-
 </body>
 </html>
